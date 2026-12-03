@@ -15,7 +15,7 @@ yum-cron:
 
   smtp:
     addr-sender: 'patch-alerts'
-    sasl-user: 'AKIAI6P43B0SSZ5X4KBS'
-    sasl-passwd: 'tlaL1djHIlteTjP3+zq8+EbsaPflYIL7drIFt70C5yuN'
+    sasl-user: '<SES_SMTP_USERNAME>'
+    sasl-passwd: '<SES_SMTP_PASSWORD>'
     smart-relay: 'email-smtp.us-west-2.amazonaws.com'
     smart-relay-port: '587'
