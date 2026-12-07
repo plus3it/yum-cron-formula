@@ -29,8 +29,16 @@ yum-cron:
 
   smtp:
     addr-sender: 'patch-alerts'
-    sasl-user: 'AKIAI6P43B0SSZ5X4KBS'
-    sasl-passwd: 'tlaL1djHIlteTjP3+zq8+EbsaPflYIL7drIFt70C5yuN'
+    # Amazon SES SMTP credentials. "Create SMTP credentials" on the SES
+    # console's "SMTP settings" page creates an IAM user and shows both
+    # values once. The credentials work in one Region only, so create them
+    # in the Region named in `smart-relay`.
+    # The username is the IAM user's access key ID: 20 letters and digits,
+    # starting with "AKIA".
+    sasl-user: '<SES_SMTP_USERNAME>'
+    # The password is a 44-character Base64 string that SES derives from the
+    # IAM user's secret access key. It is not the secret access key itself.
+    sasl-passwd: '<SES_SMTP_PASSWORD>'
     smart-relay: 'email-smtp.us-west-2.amazonaws.com'
     smart-relay-port: '587'
 
